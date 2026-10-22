@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>
+<pdv_liste>
+  <pdv id="1" cp="94000">
+    <ville>CRETEIL</ville>
+    <prix nom="Gazole" maj="2025-01-01T08:00:00" valeur="1.700"/>
+    <prix nom="Gazole" maj="2025-01-03T08:00:00" valeur="1.720"/>
+    <prix nom="E10" maj="2025-01-01T08:00:00" valeur="1.800"/>
+  </pdv>
+  <pdv id="2" cp="94001">
+    <ville>SAINT-MAUR</ville>
+    <prix nom="Gazole" maj="2025-01-01T09:00:00" valeur="1.740"/>
+    <prix nom="SP95" maj="2025-01-02T09:00:00" valeur="1.850"/>
+  </pdv>
+  <pdv id="3" cp="75001">
+    <ville>PARIS</ville>
+    <prix nom="Gazole" maj="2025-01-02T10:00:00" valeur="1.800"/>
+    <prix nom="E10" maj="2025-01-02T10:00:00" valeur="1.900"/>
+  </pdv>
+</pdv_liste>

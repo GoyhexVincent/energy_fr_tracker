@@ -1,0 +1,16 @@
+# Provider de dashboards du Energy FR Tracker.
+# Le dossier « Énergie France » est créé automatiquement dans Grafana.
+apiVersion: 1
+
+providers:
+  - name: energy-fr
+    orgId: 1
+    folder: Énergie France
+    folderUid: energy-fr
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    allowUiUpdates: false
+    options:
+      path: "${GF_ENERGY_DASHBOARDS_PATH}"
+      foldersFromFilesStructure: false

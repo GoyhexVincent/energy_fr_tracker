@@ -1,0 +1,26 @@
+# Datasource PostgreSQL du Energy FR Tracker.
+# Le rôle `grafana` est en lecture seule (sql/20_grafana_readonly.sql).
+apiVersion: 1
+
+datasources:
+  - name: Energy-France-PostgreSQL
+    uid: energy-postgresql
+    type: postgres
+    access: proxy
+    url: "${GF_PG_HOST}:${GF_PG_PORT}"
+    database: "${GF_PG_DATABASE}"
+    user: "${GF_PG_USER}"
+    isDefault: false
+    editable: false
+    # Incrémenter après un changement de mot de passe / hôte / base.
+    version: 1
+    secureJsonData:
+      password: "${GF_PG_PASSWORD}"
+    jsonData:
+      database: "${GF_PG_DATABASE}"
+      sslmode: "disable"
+      postgresVersion: 1700
+      timescaledb: false
+      maxOpenConns: 10
+      maxIdleConns: 2
+      connMaxLifetime: 14400

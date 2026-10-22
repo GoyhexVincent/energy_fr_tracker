@@ -1,0 +1,1780 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": false,
+  "fiscalYearStartMonth": 1,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Synthèse du jour",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 2,
+      "title": "Fioul national",
+      "type": "stat",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 1
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "table",
+          "rawSql": "SELECT fuel_oil_national_eur_l AS value FROM energy.v_energy_overview",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "decimals": 3,
+          "mappings": [],
+          "noValue": "—",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "unit": "currencyEUR"
+        },
+        "overrides": []
+      },
+      "description": "Prix indicatif du fioul domestique ordinaire, moyenne nationale (€/L)."
+    },
+    {
+      "id": 3,
+      "title": "Fioul — Val-de-Marne (94)",
+      "type": "stat",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 1
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "table",
+          "rawSql": "SELECT fuel_oil_94_eur_l AS value FROM energy.v_energy_overview",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "decimals": 3,
+          "mappings": [],
+          "noValue": "—",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "unit": "currencyEUR"
+        },
+        "overrides": []
+      },
+      "description": "Prix indicatif du fioul domestique ordinaire dans le 94 (€/L)."
+    },
+    {
+      "id": 4,
+      "title": "Électricité day-ahead",
+      "type": "stat",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 1
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "table",
+          "rawSql": "SELECT power_fr_eur_mwh AS value FROM energy.v_energy_overview",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "decimals": 2,
+          "mappings": [],
+          "noValue": "—",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "unit": "currencyEUR"
+        },
+        "overrides": []
+      },
+      "description": "Moyenne journalière des prix spot France (€/MWh)."
+    },
+    {
+      "id": 5,
+      "title": "Brent",
+      "type": "stat",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 1
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "table",
+          "rawSql": "SELECT brent_usd_bbl AS value FROM energy.v_energy_overview",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "decimals": 2,
+          "mappings": [],
+          "noValue": "—",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "unit": "currencyUSD"
+        },
+        "overrides": []
+      },
+      "description": "Dernier contrat Brent (USD/baril)."
+    },
+    {
+      "id": 6,
+      "title": "Gazole — national",
+      "type": "stat",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 5
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "table",
+          "rawSql": "SELECT gazole_national_eur_l AS value FROM energy.v_energy_overview",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "decimals": 3,
+          "mappings": [],
+          "noValue": "—",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "unit": "currencyEUR"
+        },
+        "overrides": []
+      },
+      "description": "Médiane des prix à la pompe des stations françaises (€/L)."
+    },
+    {
+      "id": 7,
+      "title": "Essence — national",
+      "type": "stat",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 5
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "table",
+          "rawSql": "SELECT essence_national_eur_l AS value FROM energy.v_energy_overview",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "decimals": 3,
+          "mappings": [],
+          "noValue": "—",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "unit": "currencyEUR"
+        },
+        "overrides": []
+      },
+      "description": "Essence E10, proxy SP95 si absente (€/L)."
+    },
+    {
+      "id": 8,
+      "title": "Gaz TTF",
+      "type": "stat",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 5
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "table",
+          "rawSql": "SELECT ttf_eur_mwh AS value FROM energy.v_energy_overview",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "decimals": 2,
+          "mappings": [],
+          "noValue": "—",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "unit": "currencyEUR"
+        },
+        "overrides": []
+      },
+      "description": "Dernier contrat TTF (€/MWh)."
+    },
+    {
+      "id": 9,
+      "title": "Nucléaire en service",
+      "type": "stat",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 5
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "table",
+          "rawSql": "SELECT nuclear_gw AS value FROM energy.v_nuclear_summary",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "decimals": 2,
+          "mappings": [],
+          "noValue": "—",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "description": "Puissance nucléaire produite au dernier point éCO2mix (GW)."
+    },
+    {
+      "id": 10,
+      "title": "Centrales nucléaires",
+      "type": "stat",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 9
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "table",
+          "rawSql": "SELECT plants AS value FROM energy.v_nuclear_summary",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "noValue": "—",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "description": "Centrales du parc EDF en service (référentiel statique)."
+    },
+    {
+      "id": 11,
+      "title": "Réacteurs raccordés",
+      "type": "stat",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 9
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "table",
+          "rawSql": "SELECT units AS value FROM energy.v_nuclear_summary",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "noValue": "—",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "description": "Tranches du parc EDF en service (référentiel statique)."
+    },
+    {
+      "id": 12,
+      "title": "Taux de charge nucléaire",
+      "type": "stat",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 9
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "table",
+          "rawSql": "SELECT load_factor_pct AS value FROM energy.v_nuclear_summary",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "decimals": 1,
+          "mappings": [],
+          "noValue": "—",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "description": "Puissance nucléaire observée / capacité du parc (%)."
+    },
+    {
+      "id": 13,
+      "title": "Production électrique du jour",
+      "type": "stat",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 9
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "table",
+          "rawSql": "SELECT ROUND(production_gwh, 1) AS value FROM energy.electricity_daily ORDER BY day DESC LIMIT 1",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "decimals": 1,
+          "mappings": [],
+          "noValue": "—",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "description": "Production nette agrégée du dernier jour disponible (GWh)."
+    },
+    {
+      "id": 14,
+      "title": "Fioul domestique — national et Val-de-Marne",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 13
+      },
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 15,
+      "title": "Prix du fioul domestique (€/L)",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 14
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "time_series",
+          "rawSql": "SELECT price_date::timestamptz AS time,\n               CASE scope WHEN 'national' THEN 'National' ELSE 'Val-de-Marne (94)' END AS metric,\n               price_eur_l AS value\n        FROM energy.v_fuel_oil_daily\n        WHERE $__timeFilter(price_date)\n        ORDER BY 1",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 2,
+            "showPoints": "never",
+            "spanNulls": 86400000,
+            "fillOpacity": 8,
+            "gradientMode": "none",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "axisPlacement": "auto",
+            "axisLabel": "",
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "decimals": 3,
+          "mappings": [],
+          "noValue": "—",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "currencyEUR"
+        },
+        "overrides": []
+      },
+      "description": "Prix indicatif Fioulmarket pour 1 000 L, ramené au litre. Point quotidien prioritaire ; série hebdomadaire en historique."
+    },
+    {
+      "id": 16,
+      "title": "Marchés de l'énergie — électricité, pétrole, gaz",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 23
+      },
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 17,
+      "title": "Évolution comparée — base 100 sur la période",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 10,
+        "w": 16,
+        "x": 0,
+        "y": 24
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "time_series",
+          "rawSql": "WITH filtered AS (\n            SELECT price_date, symbol, price\n            FROM energy.commodity_prices\n            WHERE symbol IN ('POWER_FR', 'BRENT', 'TTF')\n              AND $__timeFilter(price_date)\n        ), base AS (\n            SELECT price_date, symbol, price,\n                   first_value(price) OVER (PARTITION BY symbol ORDER BY price_date) AS first_price\n            FROM filtered\n        )\n        SELECT price_date::timestamptz AS time,\n               CASE symbol\n                   WHEN 'POWER_FR' THEN 'Électricité France (day-ahead)'\n                   WHEN 'BRENT' THEN 'Brent'\n                   WHEN 'TTF' THEN 'Gaz TTF'\n                   ELSE symbol\n               END AS metric,\n               100.0 * price / NULLIF(first_price, 0) AS value\n        FROM base\n        ORDER BY 1",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 2,
+            "showPoints": "never",
+            "spanNulls": 86400000,
+            "fillOpacity": 8,
+            "gradientMode": "none",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "axisPlacement": "auto",
+            "axisLabel": "",
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "decimals": 1,
+          "mappings": [],
+          "noValue": "—",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "description": "Indices base 100 : les trois marchés n'ont pas la même unité (€/MWh, USD/baril). Le tableau voisin donne les niveaux bruts."
+    },
+    {
+      "id": 18,
+      "title": "Derniers niveaux et variation 7 jours",
+      "type": "table",
+      "gridPos": {
+        "h": 10,
+        "w": 8,
+        "x": 16,
+        "y": 24
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "table",
+          "rawSql": "WITH latest AS (\n            SELECT DISTINCT ON (symbol) symbol, name, price, unit, currency, price_date\n            FROM energy.commodity_prices\n            ORDER BY symbol, price_date DESC\n        )\n        SELECT l.symbol, l.name, l.price, l.unit, l.price_date,\n               ROUND(100 * (l.price / NULLIF(p.price, 0) - 1), 2) AS variation_7j_pct\n        FROM latest l\n        LEFT JOIN LATERAL (\n            SELECT price FROM energy.commodity_prices q\n            WHERE q.symbol = l.symbol AND q.price_date <= l.price_date - INTERVAL '7 days'\n            ORDER BY q.price_date DESC LIMIT 1\n        ) p ON TRUE\n        ORDER BY l.symbol",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "displayMode": "auto",
+            "inspect": false,
+            "wrapHeaderText": true
+          },
+          "decimals": 2,
+          "mappings": [],
+          "noValue": "—",
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "description": "Dernière valeur disponible et variation par rapport au dernier point connu sept jours plus tôt."
+    },
+    {
+      "id": 19,
+      "title": "Prix à la pompe — gazole et essence",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 34
+      },
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 20,
+      "title": "Prix médian à la pompe (€/L)",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 35
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "time_series",
+          "rawSql": "SELECT price_date::timestamptz AS time,\n               CASE\n                   WHEN scope = 'national' AND fuel = 'gazole' THEN 'Gazole — national'\n                   WHEN scope = 'national' AND fuel = 'essence' THEN 'Essence — national'\n                   WHEN scope = 'department_94' AND fuel = 'gazole' THEN 'Gazole — 94'\n                   ELSE 'Essence — 94'\n               END AS metric,\n               price_eur_l AS value\n        FROM energy.fuel_prices_daily\n        WHERE $__timeFilter(price_date)\n        ORDER BY 1",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 2,
+            "showPoints": "never",
+            "spanNulls": 86400000,
+            "fillOpacity": 8,
+            "gradientMode": "none",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "axisPlacement": "auto",
+            "axisLabel": "",
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "decimals": 3,
+          "mappings": [],
+          "noValue": "—",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "currencyEUR"
+        },
+        "overrides": []
+      },
+      "description": "Médiane des prix des stations, pondération nulle (chaque station compte pour une). Essence = E10, sinon SP95."
+    },
+    {
+      "id": 21,
+      "title": "Parc électrique français",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 44
+      },
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 22,
+      "title": "Mix de production au dernier point",
+      "type": "piechart",
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 45
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "table",
+          "rawSql": "SELECT source AS metric, power_mw AS value\n        FROM energy.v_power_mix_latest\n        WHERE power_mw > 0\n        ORDER BY value DESC",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "pieType": "donut",
+        "displayLabels": [
+          "name",
+          "percent"
+        ],
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1,
+          "mappings": [],
+          "noValue": "—",
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "description": "Dernière télémesure éCO2mix disponible, en MW. Le solde des échanges et le pompage sont traités à part."
+    },
+    {
+      "id": 23,
+      "title": "Production quotidienne par filière (GWh)",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 16,
+        "x": 8,
+        "y": 45
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "time_series",
+          "rawSql": "SELECT time, metric, value\n        FROM energy.v_power_mix_daily\n        WHERE $__timeFilter(time)\n        ORDER BY 1",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 2,
+            "showPoints": "never",
+            "spanNulls": 86400000,
+            "fillOpacity": 55,
+            "gradientMode": "none",
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "axisPlacement": "auto",
+            "axisLabel": "",
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "decimals": 1,
+          "mappings": [],
+          "noValue": "—",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "description": "Somme des puissances quart-horaires × 0,25 h / 1000, par jour Europe/Paris. Le dernier jour peut être partiel."
+    },
+    {
+      "id": 24,
+      "title": "Échanges physiques aux frontières — dernier point",
+      "type": "table",
+      "gridPos": {
+        "h": 8,
+        "w": 9,
+        "x": 0,
+        "y": 53
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "table",
+          "rawSql": "SELECT border, direction, flow_mw\n        FROM energy.v_cross_border_latest\n        ORDER BY flow_mw DESC",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "displayMode": "auto",
+            "inspect": false,
+            "wrapHeaderText": true
+          },
+          "decimals": 0,
+          "mappings": [],
+          "noValue": "—",
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "description": "Convention : positif = import vers la France, négatif = export. Allemagne et Belgique sont agrégées par RTE."
+    },
+    {
+      "id": 25,
+      "title": "Solde des échanges par frontière (MW)",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 15,
+        "x": 9,
+        "y": 53
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "time_series",
+          "rawSql": "SELECT date_trunc('day', observed_at AT TIME ZONE 'Europe/Paris')::timestamptz AS time,\n               border AS metric,\n               AVG(flow_mw) AS value\n        FROM energy.cross_border_flows\n        WHERE $__timeFilter(observed_at)\n        GROUP BY 1, 2\n        ORDER BY 1",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 2,
+            "showPoints": "never",
+            "spanNulls": 86400000,
+            "fillOpacity": 8,
+            "gradientMode": "none",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "axisPlacement": "auto",
+            "axisLabel": "",
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "decimals": 0,
+          "mappings": [],
+          "noValue": "—",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "description": "Moyenne journalière des échanges physiques. Une valeur positive est un import."
+    },
+    {
+      "id": 26,
+      "title": "Bourse — énergie française et européenne",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 61
+      },
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 27,
+      "title": "Performance relative des entreprises énergétiques — base 100",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 10,
+        "w": 16,
+        "x": 0,
+        "y": 62
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "time_series",
+          "rawSql": "WITH filtered AS (\n            SELECT p.trade_date, p.ticker, p.adj_close\n            FROM energy.equity_prices_daily p\n            JOIN energy.equity_assets a USING (ticker)\n            WHERE a.is_listed\n              AND $__timeFilter(p.trade_date)\n        ), base AS (\n            SELECT trade_date, ticker, adj_close,\n                   first_value(adj_close) OVER (PARTITION BY ticker ORDER BY trade_date) AS first_price\n            FROM filtered\n        )\n        SELECT trade_date::timestamptz AS time,\n               ticker AS metric,\n               100.0 * adj_close / NULLIF(first_price, 0) AS value\n        FROM base\n        ORDER BY 1",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 2,
+            "showPoints": "never",
+            "spanNulls": 86400000,
+            "fillOpacity": 8,
+            "gradientMode": "none",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "axisPlacement": "auto",
+            "axisLabel": "",
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "decimals": 1,
+          "mappings": [],
+          "noValue": "—",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "description": "Cours ajustés (dividendes/splits), base 100 sur la période sélectionnée. EDF n'est pas coté depuis 2023."
+    },
+    {
+      "id": 28,
+      "title": "Derniers cours et variation 30 jours",
+      "type": "table",
+      "gridPos": {
+        "h": 10,
+        "w": 8,
+        "x": 16,
+        "y": 62
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "table",
+          "rawSql": "WITH latest AS (\n            SELECT DISTINCT ON (ticker) ticker, trade_date, close, currency\n            FROM energy.equity_prices_daily\n            ORDER BY ticker, trade_date DESC\n        )\n        SELECT a.ticker, a.name, a.country, l.trade_date, l.close, l.currency,\n               CASE WHEN a.is_listed THEN 'Coté' ELSE 'Non coté depuis juin 2023' END AS statut,\n               ROUND(100 * (l.close / NULLIF(p.close, 0) - 1), 2) AS variation_30j_pct\n        FROM energy.equity_assets a\n        LEFT JOIN latest l USING (ticker)\n        LEFT JOIN LATERAL (\n            SELECT close FROM energy.equity_prices_daily q\n            WHERE q.ticker = a.ticker AND l.trade_date IS NOT NULL\n              AND q.trade_date <= l.trade_date - INTERVAL '30 days'\n            ORDER BY q.trade_date DESC LIMIT 1\n        ) p ON TRUE\n        ORDER BY a.display_order",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "displayMode": "auto",
+            "inspect": false,
+            "wrapHeaderText": true
+          },
+          "decimals": 2,
+          "mappings": [],
+          "noValue": "—",
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "description": "Variation en devise locale. EDF est présent pour mémoire mais retiré de la cote en juin 2023. Shell et BP sont cotés en pence (GBp), Equinor en NOK, Ørsted en DKK."
+    },
+    {
+      "id": 29,
+      "title": "Imports par pays — gaz et pétrole (annuel)",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 72
+      },
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 30,
+      "title": "Gaz naturel — origines (dernière année disponible)",
+      "type": "bargauge",
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 73
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "table",
+          "rawSql": "WITH ranked AS (\n            SELECT partner_name, quantity, share_pct,\n                   row_number() OVER (ORDER BY quantity DESC) AS rn,\n                   sum(quantity) OVER () AS total_quantity\n            FROM energy.v_imports_share\n            WHERE product = 'gas'\n              AND year = (SELECT max(year) FROM energy.imports_annual)\n        )\n        SELECT CASE WHEN rn <= 10 THEN partner_name ELSE 'Autres' END AS metric,\n               ROUND(100.0 * sum(quantity) / NULLIF(max(total_quantity), 0), 1) AS value\n        FROM ranked\n        GROUP BY 1\n        ORDER BY value DESC",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "valueMode": "color",
+        "namePlacement": "left",
+        "sizing": "auto",
+        "minVizWidth": 8,
+        "minVizHeight": 16
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1,
+          "mappings": [],
+          "noValue": "—",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 20
+              },
+              {
+                "color": "orange",
+                "value": 40
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "description": "Eurostat, dernière année disponible. Les parts sont calculées hors lignes TOTAL / non spécifiées."
+    },
+    {
+      "id": 31,
+      "title": "Produits pétroliers — origines (dernière année disponible)",
+      "type": "bargauge",
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 73
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "${DS_POSTGRESQL}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "${DS_POSTGRESQL}"
+          },
+          "format": "table",
+          "rawSql": "WITH ranked AS (\n            SELECT partner_name, quantity, share_pct,\n                   row_number() OVER (ORDER BY quantity DESC) AS rn,\n                   sum(quantity) OVER () AS total_quantity\n            FROM energy.v_imports_share\n            WHERE product = 'oil_total'\n              AND year = (SELECT max(year) FROM energy.imports_annual)\n        )\n        SELECT CASE WHEN rn <= 10 THEN partner_name ELSE 'Autres' END AS metric,\n               ROUND(100.0 * sum(quantity) / NULLIF(max(total_quantity), 0), 1) AS value\n        FROM ranked\n        GROUP BY 1\n        ORDER BY value DESC",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "valueMode": "color",
+        "namePlacement": "left",
+        "sizing": "auto",
+        "minVizWidth": 8,
+        "minVizHeight": 16
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1,
+          "mappings": [],
+          "noValue": "—",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 20
+              },
+              {
+                "color": "orange",
+                "value": 40
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "description": "Eurostat, dernière année disponible, produits pétroliers totaux (O4000). Les réexports et mélanges peuvent fausser l'origine physique."
+    },
+    {
+      "id": 32,
+      "title": "Ce que l'on peut suivre en temps réel… et ce qui reste annuel",
+      "type": "text",
+      "gridPos": {
+        "h": 5,
+        "w": 24,
+        "x": 0,
+        "y": 82
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "\n**Électricité** : les échanges physiques par frontière sont disponibles au quart d'heure\nvia RTE éCO2mix. Le champ RTE agrège l'Allemagne et la Belgique ; les autres\nfrontières sont distinctes.\n\n**Gaz et pétrole** : l'origine pays est publiée par Eurostat à un rythme **annuel**\n(dernière année généralement disponible avec 6 à 12 mois de décalage). Il n'existe\npas de série ouverte gratuite, quotidienne et fiable, donnant l'origine des\ncargaisons de GNL ou du pétrole brut. Les flux physiques de gaz (ENTSOG) donnent\ndes points d'entrée, pas le pays d'origine ; le suivi des cargaisons (Kpler,\nVortexa, ICIS) est commercial.\n\nCette partie est donc volontairement séparée : elle répond à la question\n« d'où viennent nos imports ? » à l'échelle annuelle, sans prétendre à du temps réel.\n        ",
+        "code": {
+          "language": "plaintext",
+          "showLineNumbers": false
+        }
+      },
+      "targets": [],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "description": ""
+    },
+    {
+      "id": 33,
+      "title": "Méthodologie, sources et limites",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 87
+      },
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 34,
+      "title": "Méthodologie",
+      "type": "text",
+      "gridPos": {
+        "h": 11,
+        "w": 24,
+        "x": 0,
+        "y": 88
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "\n### Sources\n\n| Donnée | Source | Fréquence | Remarque |\n|---|---|---|---|\n| Prix à la pompe | `prix-carburants.gouv.fr` (DGCCRF) | quotidienne J-1 | archives annuelles pour l'historique |\n| Fioul domestique | Fioulmarket | quotidienne / hebdomadaire | prix commerciaux indicatifs, non officiels |\n| Électricité day-ahead | Energy-Charts / Bundesnetzagentur | horaire agrégée jour | prix spot France |\n| Brent, WTI, TTF, Henry Hub | Yahoo Finance | quotidienne | derniers contrats à terme |\n| Mix électrique et échanges | RTE éCO2mix | quart d'heure | télémesures, consolidées ensuite |\n| Parc nucléaire | EDF open data | statique | 18 centrales, 57 tranches |\n| Actions | Yahoo Finance | quotidienne | cours ajustés |\n| Imports gaz/pétrole | Eurostat `nrg_ti_gas` / `nrg_ti_oil` | annuelle | pays d'origine, décalage de publication |\n\n### Définitions\n\n- **Prix à la pompe** : médiane des stations ayant un prix actif, et non moyenne\n  pondérée par les volumes (les volumes par station ne sont pas publics).\n  L'essence correspond à l'E10, avec repli sur le SP95 lorsque l'E10 est absent.\n- **Fioul** : prix pour 1 000 L ramené au litre. La série hebdomadaire est utilisée\n  pour l'historique, le point du jour lorsqu'il est disponible.\n- **Électricité** : moyenne des prix horaires day-ahead sur le jour civil Paris.\n- **Mix** : les puissances éCO2mix sont des MW moyens sur le pas de 15 minutes ;\n  les GWh journaliers sont obtenus par puissance × 0,25 h.\n- **Nucléaire** : le nombre de réacteurs **effectivement couplés** n'est pas publié\n  en open data temps réel. Le dashboard affiche le parc en service (57 tranches,\n  18 centrales) et le taux de charge `production nucléaire / 63,3 GW`. Une estimation\n  fiable du nombre de tranches à l'arrêt nécessiterait les publications unitaires\n  EDF/REMIT ou une source commerciale.\n\n### Limites\n\n- Les prix du fioul sont des prix commerciaux, pas un indice statistique officiel.\n- Les prix à terme sont des « derniers contrats » : le roulement de contrat peut\n  créer un saut ponctuel.\n- Les échanges électriques sont des flux physiques, pas des échanges commerciaux.\n- Les imports gaz/pétrole sont annuels et peuvent inclure des réexports.\n- EDF a été retiré de la cote en juin 2023 : aucune série boursière actuelle n'est\n  affichée pour EDF.\n\n### Actualisation\n\nETL quotidien par Jenkins, dashboard rafraîchi toutes les heures. Les données\nd'archive carburants se chargent avec `--fuel-backfill 2024,2025,2026`.\n        ",
+        "code": {
+          "language": "plaintext",
+          "showLineNumbers": false
+        }
+      },
+      "targets": [],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "description": ""
+    }
+  ],
+  "refresh": "1h",
+  "schemaVersion": 39,
+  "tags": [
+    "énergie",
+    "france",
+    "marchés",
+    "électricité"
+  ],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "selected": false,
+          "text": "Energy-France-PostgreSQL",
+          "value": "energy-postgresql"
+        },
+        "hide": 0,
+        "includeAll": false,
+        "label": "Datasource",
+        "multi": false,
+        "name": "DS_POSTGRESQL",
+        "options": [],
+        "query": "postgres",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "type": "datasource"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-2y",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "Europe/Paris",
+  "title": "Énergie France — marché et parc électrique",
+  "uid": "energy-fr-tracker",
+  "version": 1,
+  "weekStart": "monday"
+}

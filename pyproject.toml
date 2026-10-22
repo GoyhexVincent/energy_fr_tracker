@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "energy-fr-tracker"
+version = "0.1.0"
+description = "Suivi quotidien du marché de l'énergie français : carburants, fioul, électricité, gaz, bourse et imports"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "psycopg2-binary>=2.9",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+energy-fr-tracker = "energy_fr_tracker.etl:main"
+
+[tool.setuptools.packages.find]
+include = ["energy_fr_tracker*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
