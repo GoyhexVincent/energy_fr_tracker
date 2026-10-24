@@ -68,27 +68,33 @@ pipeline {
         }
 
         stage("ETL") {
+            environment {
+                // Passe les paramètres par l'environnement : le script sh est
+                // entre quotes simples, donc Groovy n'interprète aucun $VAR.
+                ETL_FUEL_BACKFILL = "${params.FUEL_BACKFILL}"
+                ETL_FORCE_IMPORT  = "${params.FORCE_IMPORT}"
+            }
             steps {
-                sh """
+                sh '''
                     . .venv/bin/activate
-                    ARGS=""
-                    if [ -n "${params.FUEL_BACKFILL}" ]; then
-                        ARGS="--fuel-backfill ${params.FUEL_BACKFILL}"
+                    set --
+                    if [ -n "$ETL_FUEL_BACKFILL" ]; then
+                        set -- "$@" --fuel-backfill "$ETL_FUEL_BACKFILL"
                     fi
-                    if [ "${params.FORCE_IMPORT}" = "true" ]; then
-                        ARGS="$ARGS --force"
+                    if [ "$ETL_FORCE_IMPORT" = "true" ]; then
+                        set -- "$@" --force
                     fi
-                    python -m energy_fr_tracker.etl $ARGS
-                """
+                    python -m energy_fr_tracker.etl "$@"
+                '''
             }
         }
 
         stage("Fraîcheur") {
             steps {
-                sh """
+                sh '''
                     . .venv/bin/activate
                     python scripts/verify_freshness.py
-                """
+                '''
             }
         }
     }
