@@ -1749,7 +1749,7 @@
     "list": [
       {
         "current": {
-          "selected": false,
+          "selected": true,
           "text": "Energy-France-PostgreSQL",
           "value": "energy-postgresql"
         },
@@ -1759,7 +1759,7 @@
         "multi": false,
         "name": "DS_POSTGRESQL",
         "options": [],
-        "query": "postgres",
+        "query": "grafana-postgresql-datasource",
         "refresh": 1,
         "regex": "",
         "skipUrlSync": false,

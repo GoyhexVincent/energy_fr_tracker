@@ -631,7 +631,7 @@ d'archive carburants se chargent avec `--fuel-backfill 2024,2025,2026`.
             "list": [
                 {
                     "current": {
-                        "selected": False,
+                        "selected": True,
                         "text": "Energy-France-PostgreSQL",
                         "value": "energy-postgresql",
                     },
@@ -641,7 +641,7 @@ d'archive carburants se chargent avec `--fuel-backfill 2024,2025,2026`.
                     "multi": False,
                     "name": "DS_POSTGRESQL",
                     "options": [],
-                    "query": "postgres",
+                    "query": "grafana-postgresql-datasource",
                     "refresh": 1,
                     "regex": "",
                     "skipUrlSync": False,
