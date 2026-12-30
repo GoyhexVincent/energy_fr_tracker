@@ -262,8 +262,10 @@ def fetch_power_prices(years: int | None = None) -> list[dict]:
     return rows
 
 
-def fetch_all_commodities(years: int | None = None) -> list[dict]:
-    """Récupère les marchés et le day-ahead, sans dépendance entre les deux."""
+def fetch_all_commodities_detailed(
+    years: int | None = None,
+) -> tuple[list[dict], list[str]]:
+    """Récupère les marchés et le day-ahead, et renvoie aussi les échecs."""
     rows: list[dict] = []
     failures: list[str] = []
     try:
@@ -276,6 +278,12 @@ def fetch_all_commodities(years: int | None = None) -> list[dict]:
     except Exception as exc:
         logger.warning("Prix day-ahead indisponible : %s", exc)
         failures.append(str(exc))
+    return rows, failures
+
+
+def fetch_all_commodities(years: int | None = None) -> list[dict]:
+    """Récupère les marchés et le day-ahead, sans dépendance entre les deux."""
+    rows, failures = fetch_all_commodities_detailed(years)
     if not rows:
         raise RuntimeError("; ".join(failures))
     return rows

@@ -185,6 +185,21 @@ EUROSTAT_OIL_URL = _str(
 )
 IMPORTS_START_YEAR = _int("ENERGY_IMPORTS_START_YEAR", 2021)
 
+MAX_FUEL_AGE_DAYS = _float("MAX_FUEL_AGE_DAYS", 5.0)
+MAX_FUEL_OIL_AGE_DAYS = _float("MAX_FUEL_OIL_AGE_DAYS", 10.0)
+MAX_MARKET_AGE_DAYS = _float("MAX_MARKET_AGE_DAYS", 7.0)
+MAX_POWER_AGE_DAYS = _float("MAX_POWER_AGE_DAYS", 2.0)
+MAX_IMPORT_AGE_HOURS = _float("MAX_IMPORT_AGE_HOURS", 36.0)
+FRESHNESS_THRESHOLDS = {
+    "Prix carburants": MAX_FUEL_AGE_DAYS,
+    "Fioul domestique": MAX_FUEL_OIL_AGE_DAYS,
+    "Électricité day-ahead": MAX_MARKET_AGE_DAYS,
+    "Brent / TTF": MAX_MARKET_AGE_DAYS,
+    "Actions énergie": MAX_MARKET_AGE_DAYS,
+    "Mix électrique": MAX_POWER_AGE_DAYS,
+    "Imports gaz / pétrole": 1200.0,
+}
+
 LOG_LEVEL = _str("ENERGY_LOG_LEVEL", "INFO").upper()
 
 

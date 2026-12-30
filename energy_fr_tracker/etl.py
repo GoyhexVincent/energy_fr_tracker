@@ -17,7 +17,7 @@ import argparse
 import logging
 import sys
 from collections import defaultdict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 from . import config, db
 from .sources import commodities, electricity, equities, fuel, fuel_oil, imports
@@ -124,8 +124,9 @@ def _power(conn, days: int) -> tuple[int, list[str]]:
 
 def _market(conn, years: int) -> tuple[int, list[str]]:
     try:
-        rows = commodities.fetch_all_commodities(years)
-        return db.upsert_commodities(conn, rows), []
+        rows, failures = commodities.fetch_all_commodities_detailed(years)
+        loaded = db.upsert_commodities(conn, rows) if rows else 0
+        return loaded, [f"marchés: {failure}" for failure in failures]
     except Exception as exc:
         conn.rollback()
         logger.exception("Marchés de l'énergie en échec")
@@ -162,6 +163,28 @@ def _imports(conn) -> tuple[int, list[str]]:
         conn.rollback()
         logger.exception("Imports annuels en échec")
         return 0, [f"imports: {exc}"]
+
+
+def _stale_datasets(conn) -> list[str]:
+    """Liste les jeux de données dépassant leur seuil de fraîcheur."""
+    stale: list[str] = []
+    now = datetime.now(timezone.utc)
+    for row in db.fetch_freshness(conn):
+        name = row["dataset"]
+        if name == "Imports gaz / pétrole":
+            continue
+        threshold = config.FRESHNESS_THRESHOLDS.get(name, 30.0)
+        last = row["last_observation"]
+        if last is None:
+            stale.append(name)
+            continue
+        if isinstance(last, datetime):
+            if last.tzinfo is None:
+                last = last.replace(tzinfo=timezone.utc)
+            age_days = (now - last.astimezone(timezone.utc)).total_seconds() / 86400.0
+            if age_days > threshold:
+                stale.append(name)
+    return stale
 
 
 def _dataset_count(args) -> int:
@@ -286,13 +309,20 @@ def main(argv: list[str] | None = None) -> int:
         if not (args.force or config.FORCE_IMPORT) and config.MIN_IMPORT_INTERVAL_HOURS > 0:
             age = db.last_successful_run_age_hours(conn)
             if age is not None and age < config.MIN_IMPORT_INTERVAL_HOURS:
+                stale = _stale_datasets(conn)
+                if not stale:
+                    logger.info(
+                        "Import récent (%.1f h < %.1f h) : rien à faire. "
+                        "Utiliser --force pour passer outre.",
+                        age,
+                        config.MIN_IMPORT_INTERVAL_HOURS,
+                    )
+                    return 0
                 logger.info(
-                    "Import récent (%.1f h < %.1f h) : rien à faire. "
-                    "Utiliser --force pour passer outre.",
+                    "Import récent (%.1f h) mais données périmées (%s) : réimport.",
                     age,
-                    config.MIN_IMPORT_INTERVAL_HOURS,
+                    ", ".join(stale),
                 )
-                return 0
 
         requested = _dataset_count(args)
         run_id = db.start_run(conn, requested)

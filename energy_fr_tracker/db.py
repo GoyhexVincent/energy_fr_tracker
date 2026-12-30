@@ -78,7 +78,7 @@ def last_successful_run_age_hours(conn) -> float | None:
         cur.execute(
             sql.SQL(
                 "SELECT EXTRACT(EPOCH FROM (NOW() - MAX(finished_at))) / 3600.0 "
-                "FROM {}.ingestion_runs WHERE status IN ('success', 'partial')"
+                "FROM {}.ingestion_runs WHERE status = 'success'"
             ).format(sql.Identifier(config.SCHEMA))
         )
         value = cur.fetchone()[0]

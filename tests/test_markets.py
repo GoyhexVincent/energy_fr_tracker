@@ -82,6 +82,32 @@ def test_energy_charts_static_ignores_incomplete_days_and_range():
     assert parse_energy_charts_static_prices(short) == []
 
 
+def test_commodities_detailed_propagates_partial_failure(monkeypatch):
+    from energy_fr_tracker.sources import commodities
+
+    sample = [
+        {
+            "price_date": date(2025, 1, 1),
+            "symbol": "BRENT",
+            "name": "Brent",
+            "price": 70.0,
+            "unit": "USD/bbl",
+            "currency": "USD",
+            "source": "Yahoo Finance",
+        }
+    ]
+    monkeypatch.setattr(commodities, "fetch_commodities", lambda years=None: sample)
+
+    def fail_power(years=None):
+        raise RuntimeError("503")
+
+    monkeypatch.setattr(commodities, "fetch_power_prices", fail_power)
+    rows, failures = commodities.fetch_all_commodities_detailed(1)
+    assert rows == sample
+    assert failures == ["503"]
+    assert commodities.fetch_all_commodities(1) == sample
+
+
 def test_nuclear_fleet_csv():
     raw = (
         "Centrale,Tranche,Puissance installée ,Date de mise en service industrielle,"

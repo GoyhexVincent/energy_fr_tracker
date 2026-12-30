@@ -7,7 +7,6 @@ trop ancienne, ou si le dernier import réussi est trop vieux.
 
 from __future__ import annotations
 
-import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -18,27 +17,7 @@ if str(ROOT) not in sys.path:
 
 from energy_fr_tracker import config, db
 
-
-def _env_float(name: str, default: float) -> float:
-    raw = os.getenv(name)
-    if raw is None or not raw.strip():
-        return default
-    try:
-        return float(raw)
-    except ValueError:
-        print(f"ERROR : {name} doit être un nombre (reçu : {raw!r}).")
-        raise SystemExit(1)
-
-
-THRESHOLDS = {
-    "Prix carburants": _env_float("MAX_FUEL_AGE_DAYS", 5),
-    "Fioul domestique": _env_float("MAX_FUEL_OIL_AGE_DAYS", 10),
-    "Électricité day-ahead": _env_float("MAX_MARKET_AGE_DAYS", 7),
-    "Brent / TTF": _env_float("MAX_MARKET_AGE_DAYS", 7),
-    "Actions énergie": _env_float("MAX_MARKET_AGE_DAYS", 7),
-    "Mix électrique": _env_float("MAX_POWER_AGE_DAYS", 2),
-    "Imports gaz / pétrole": 1200,
-}
+THRESHOLDS = config.FRESHNESS_THRESHOLDS
 
 
 def _hours_since(value: datetime | None) -> float | None:
@@ -50,7 +29,7 @@ def _hours_since(value: datetime | None) -> float | None:
 
 
 def main() -> int:
-    max_import_age = _env_float("MAX_IMPORT_AGE_HOURS", 36)
+    max_import_age = config.MAX_IMPORT_AGE_HOURS
     config.require_remote_password()
     failures: list[str] = []
     conn = db.connect()
