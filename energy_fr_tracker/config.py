@@ -159,6 +159,10 @@ NUCLEAR_FLEET_URL = _str(
 ENERGY_CHARTS_PRICE_URL = _str(
     "ENERGY_CHARTS_PRICE_URL", "https://api.energy-charts.info/price"
 )
+ENERGY_CHARTS_STATIC_PRICE_URL = _str(
+    "ENERGY_CHARTS_STATIC_PRICE_URL",
+    "https://www.energy-charts.info/charts/price_spot_market/data/fr/year_{year}.json",
+)
 YAHOO_CHART_URL = _str(
     "ENERGY_YAHOO_CHART_URL",
     "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}",

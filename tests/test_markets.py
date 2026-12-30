@@ -1,8 +1,12 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
-from energy_fr_tracker.sources.commodities import parse_energy_charts_prices, parse_yahoo_chart
+from energy_fr_tracker.sources.commodities import (
+    parse_energy_charts_prices,
+    parse_energy_charts_static_prices,
+    parse_yahoo_chart,
+)
 from energy_fr_tracker.sources.electricity import parse_nuclear_fleet_csv
 
 
@@ -38,6 +42,44 @@ def test_energy_charts_daily_average():
     assert len(rows) == 1
     assert rows[0]["price"] == 10.0
     assert rows[0]["symbol"] == "POWER_FR"
+
+
+def test_energy_charts_static_daily_average():
+    # Journée du 1er janvier 2025 en heure de Paris (UTC+1).
+    start = int(datetime(2024, 12, 31, 23, tzinfo=timezone.utc).timestamp() * 1000)
+    stamps = [start + 3600 * 1000 * i for i in range(25)]
+    payload = [
+        {"name": "Load", "xAxisValues": stamps, "data": [1.0] * 25},
+        {
+            "name": [{"en": "Day Ahead Auction (FR)", "fr": "Day Ahead Auction (FR)"}],
+            "data": [10.0] * 24 + [None],
+        },
+    ]
+    rows = parse_energy_charts_static_prices(payload)
+    assert len(rows) == 1
+    assert rows[0]["price_date"].isoformat() == "2025-01-01"
+    assert rows[0]["price"] == 10.0
+    assert rows[0]["symbol"] == "POWER_FR"
+
+
+def test_energy_charts_static_ignores_incomplete_days_and_range():
+    start = int(datetime(2025, 1, 1, 0, tzinfo=timezone.utc).timestamp() * 1000)
+    payload = [
+        {
+            "name": "Day Ahead Auction (FR)",
+            "xAxisValues": [start + 3600 * 1000 * i for i in range(24)],
+            "data": [10.0] * 24,
+        }
+    ]
+    assert parse_energy_charts_static_prices(payload, start=date(2025, 1, 2)) == []
+    short = [
+        {
+            "name": "Day Ahead Auction (FR)",
+            "xAxisValues": [start + 3600 * 1000 * i for i in range(11)],
+            "data": [10.0] * 11,
+        }
+    ]
+    assert parse_energy_charts_static_prices(short) == []
 
 
 def test_nuclear_fleet_csv():
